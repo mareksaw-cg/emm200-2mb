@@ -4,6 +4,10 @@ EMM200 v2.00 is an EMS 4.0 driver by Hiroyuki Sekiya (1994–1995). It uses the 
 
 This repository provides a patched executable for the late HP 200LX with a single 2 MB RAM bank. The modified driver is published free of charge with [permission from the original author](PERMISSION.txt). The patched EMM200P.EXE has been tested on a real HP 200LX without any issues. However, as always, there is no guarantee that it is completely error-free. Use it at your own risk.
 
+## Download
+
+**[Download EMM200P.ZIP – latest release](https://github.com/mareksaw-cg/emm200-2mb/releases/latest/download/EMM200P.ZIP)**
+
 ## Why the original driver fails
 
 The original driver assumes that RAM is arranged in separate 512 KB banks. Late 2 MB models instead use a single 2 MB RAM bank connected to **NRAS0**.

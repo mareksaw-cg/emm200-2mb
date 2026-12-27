@@ -4,6 +4,18 @@ EMM200 v2.00 is an EMS 4.0 driver by Hiroyuki Sekiya (1994–1995). It uses the 
 
 This repository provides a patched executable for the late HP 200LX with a single 2 MB RAM bank. The modified driver is published free of charge with [permission from the original author](PERMISSION.txt).
 
+## Why the original driver fails
+
+The original driver assumes that RAM is arranged in separate 512 KB banks. Late 2 MB models instead use a single 2 MB RAM bank connected to **NRAS0**.
+
+The `map_ram_page` routine in `EMMMEM.ASM` uses incorrect RAM-bank addressing on this hardware. During startup, EMM200 compares the contents of `C:\EMM200.DAT` read through DOS with the contents of the directly mapped RAM pages. The comparison fails, producing a misleading message even when the file is correctly aligned and contiguous:
+
+```text
+EMS-file contains non-contiguous blocks
+```
+
+The patch retains all three relevant high page-address bits and makes the driver select NRAS0 for all 128 RAM pages. It corrects the actual memory mapping, without disabling the driver's safety check.
+
 ## Compatibility and installation
 
 **Back up your entire C: drive before proceeding. This patch is only for the late single-bank 2 MB HP 200LX, not the earlier 2 MB or 4 MB models or arbitrary RAM upgrades.**
@@ -29,18 +41,6 @@ The BIOS RAM-bank size table must show `08 00 00 00` (one 2 MB bank). If it diff
 5. Reboot. The driver reports version `2.0p`. Use `MEM` to check the available expanded memory.
 
 **Never move, delete, resize or defragment the EMS paging file while EMM200 is loaded.** The driver accesses physical RAM directly; incorrect mapping or file relocation can corrupt C:. If you need to recreate the paging file, disable EMM200 and reboot first. Do not bypass the driver's startup check if it fails. See [the original documentation](EMM200E.DOC) for additional precautions, options and System Manager limitations.
-
-## Why the original driver fails
-
-The original driver assumes that RAM is arranged in separate 512 KB banks. Late 2 MB models instead use a single 2 MB RAM bank connected to **NRAS0**.
-
-The `map_ram_page` routine in `EMMMEM.ASM` uses incorrect RAM-bank addressing on this hardware. During startup, EMM200 compares the contents of `C:\EMM200.DAT` read through DOS with the contents of the directly mapped RAM pages. The comparison fails, producing a misleading message even when the file is correctly aligned and contiguous:
-
-```text
-EMS-file contains non-contiguous blocks
-```
-
-The patch retains all three relevant high page-address bits and makes the driver select NRAS0 for all 128 RAM pages. It corrects the actual memory mapping, without disabling the driver's safety check.
 
 ## Applying the patch yourself with DOS DEBUG (optional)
 

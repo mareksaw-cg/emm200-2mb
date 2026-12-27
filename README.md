@@ -2,7 +2,7 @@
 
 EMM200 v2.00 is an EMS 4.0 driver by Hiroyuki Sekiya (1994–1995). It uses the HORNET chip's hardware memory mapping to allocate expanded memory for DOS applications from the internal C: RAM disk.
 
-This repository provides a patched executable for the late HP 200LX with a single 2 MB RAM bank. The modified driver is published free of charge with [permission from the original author](PERMISSION.txt).
+This repository provides a patched executable for the late HP 200LX with a single 2 MB RAM bank. The modified driver is published free of charge with [permission from the original author](PERMISSION.txt). The patched EMM200P.EXE was tested on a real HP 200LX without any error but as always there is no guarantee that it is completely error-free and you are using it on your own risk.
 
 ## Why the original driver fails
 

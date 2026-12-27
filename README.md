@@ -105,7 +105,7 @@ d7f890f581db7a8202d7cb9f91b0fdff1df7daf9f790b9a71a949e6b0416a518
 - **Naohiko Shimizu** — original English documentation translation and patch for the newer HP 200LX, published around 2000. See his [EMM200 patch project](https://www.ip-arch.jp/emm200/index.html) and [2 MB patch procedure](https://www.ip-arch.jp/emm200/emm200_2m_patch.html).
 - **Marek** — independent rediscovery, investigation, diagnostics and preparation of this release, assisted by ChatGPT.
 
-The issue was independently rediscovered, investigated and then compared with Shimizu's historic patch after he kindly shared the link. The independently developed solution and Shimizu's simpler original patch have equivalent mapping behaviour for all 128 RAM pages. This release uses Shimizu's exact three-byte patch. The release executable has been verified byte-for-byte against the original plus the three patch edits, and its RAM-page mapping was checked computationally. This exact release build has not yet had a new on-device test.
+The issue was independently rediscovered, investigated and then compared with Shimizu's historic patch after he kindly shared the link. The independently developed solution and Shimizu's simpler original patch have equivalent mapping behaviour for all 128 RAM pages. This release uses Shimizu's exact three-byte patch. The release executable has been verified byte-for-byte against the original plus the three patch edits, and its RAM-page mapping was checked computationally. 
 
 A related modification, EMM240 v2.40 for the 4 MB model, was made by David Becher with Sekiya's permission and is listed in the [S.U.P.E.R. software archive](https://casio.ledudu.com/HPLX/super2.html) (1999).
 

@@ -1,0 +1,308 @@
+
+
+                   Expanded Memory Manager for HP 100LX/200LX
+                   EMM200.EXE version 2.00
+                   Copyright(C) 1994,1995 Hiroyuki Sekiya
+
+                   This document is translated to English 
+                   by Naohiko Shimizu(nshimizu@et.u-tokai.ac.jp)
+
+
+1. What is EMM200?
+
+        EMM200 is an EMS driver for HP 100LX/200LX. Report from its 
+        users confirm that EMM200 works fine with many applications. 
+
+        HP100LX/200LX has an 80186 class CPU, and it cannot handle 
+        protected memory. It lacks expansion slots to be used for 
+        hardware EMS boards. EMM200 uses the memory mapping scheme of 
+        HORNET (the CPU of 100/200LX) and assigns EMS memory on the 
+        C:drive. The performance of the EMM200 is satisfactory fast, 
+        since the mapping mechanism of the HORNET is similar to 
+        hardware EMS. 
+
+
+2. Caution
+
+        EMM200 keeps the EMS paging area on the C: drive. It does not 
+        use BIOS to write on the C: drive during moving pages. Then 
+        there are certain risks of destroying your C: drive by 
+        inappropriate usage. 
+
+        To avoid serious problems, backup your C: drive whenever 
+        possible. Please keep in mind that an error in the program or 
+        operation  may destroy data on your C: drive. You are 
+        recommended to make backups of your C: drives before or during 
+        the use of EMM200. 
+
+        You should read the installation section of this document 
+        before starting the installation. The EMS paging file must 
+        be allocated continuously and must start at 16K byte boundary. 
+        You can create EMS paging file by MAKEEMS.EXE, a utility 
+        program includedin this package.  EMM200.EXE checks these 
+        requirements at start up, but there is no way to guarantee 
+        the completeness of the check. 
+
+        If you delete or move the EMS paging file in C:, it may cause 
+        a damage on your whole C: drive. EMM200.EXE cannot detect that 
+        the EMS paging file was modified or deleted. So it will 
+        cheerfully overwrite on other files, on the location where the 
+        original EMS paging file was. 
+
+        EMM200.EXE is not suitable for disk cashing nor RAM disk drive.
+
+
+3. Disclaimer.
+
+        As mentioned before there are some risks to use EMM200.EXE. 
+        Then use it on your risk. The author is not responsible for 
+        any problems caused by EMM200.EXE.
+
+
+4. Hardware requirement for EMM200.EXE
+
+        Since EMM200.EXE uses hardware mapping feature of HORNET, 
+        EMM200.EXE requires HP100LX or HP200LX. Any other palmtops 
+        cannot use this program. The author confirmed with HP100LX
+        (ROM ver. 1.05A) and HP200LX (ROM ver. 1.00A). It is reported 
+        that it works fine with many other versions of HP100LX.
+
+
+5. Installation
+
+    1) Extract following files from archive.
+
+        EMM200.EXE      EMS driver
+        MAKEEMS.EXE     utility to make EMS paging file
+
+    2) Back up your C: drive
+
+    3) Copy the files to your installation directory 
+
+        Assume that you will install the EMM200.EXE to A:\DEV,
+        you should type the following command. 
+
+        +-----------------------------------------------------
+        |copy emm200.exe a:\dev
+        +-----------------------------------------------------
+
+    4) Make the EMS paging file.
+
+        Those who already have installed the EMM100.EXE and have 
+        EMM100.DAT in C: drive should skip this section. In that 
+        case you can use your EMM100.DAT.
+
+        EMM200.EXE uses a special file to map the logical pages 
+        of EMS. This file is named the EMS paging file. A program 
+        to make the EMS paging file is provided with this package
+        (MAKEEMS.EXE). 
+
+        If you have installed EMM200 and want to recreate the EMS 
+        paging file, first you should delete EMM200.EXE from your 
+        CONFIG.SYS and reboot your 100LX/200LX. Modification of the 
+        EMS paging file with installed  EMM200.EXE is very dangerous.
+        MAKEEMS.EXE will not run under the condition that EMM200.EXE 
+        is installed, but usual file operation will cause serious 
+        problems, if it modifies EMS paging file.
+
+        MAKEEMS.EXE will create an EMS paging file on a continuous 
+        area of your C: drive. If your drive does not have enough 
+        continuous space for the EMS paging file, you may or may 
+        not have one with specified size. Then tools such as FORG 
+        or DEFRAG may help you. Of course you must not run such 
+        tools after you created the EMS paging file.
+
+        MAKEEMS.EXE will rewrite the FAT of your C: to make sure
+        that the file is continuous and starting at 16KB.
+        You can specify, as an option, the number of logical pages 
+        of EMS when you run MAKEEMS.EXE. It depends on your 
+        applications how many pages you should have. You should 
+        note that one EMS page is 16K bytes and EMS paging file 
+        will be on your C: drive. Following example shows the 
+        command to make 8 pages for the EMS.
+
+        +-----------------------------------------------------
+        |makeems 8
+        +-----------------------------------------------------
+
+        If the command is completed without error messages, you will 
+        have the file EMM200.DAT on your C: drive. You can check the 
+        continuity of the file with CHKDSK command.
+
+        +-----------------------------------------------------
+        |chkdsk c:\emm200.dat
+        +-----------------------------------------------------
+
+        You will see the following message with this command, if the 
+        file is contiguous.
+
+        +-----------------------------------------------------
+        |All specified file(s) are contiguous
+        +-----------------------------------------------------
+
+        If you see the following message, please notify me, since it
+        means some bugs of the MAKEEMS.EXE. 
+
+        +-----------------------------------------------------
+        |C:\EMM200.DAT Contains ? non-contiguous blocks
+        +-----------------------------------------------------
+
+    5) Edit CONFIG.SYS
+
+        Add the following line to your CONFIG.SYS.
+        You must place this line before other drivers that use EMS.
+        The last parameter is the name of the EMS paging file and
+        you can designate your own one if you have already.
+
+        +-----------------------------------------------------
+        |device=a:\dev\emm200.exe c:\emm200.dat
+        +-----------------------------------------------------
+
+    6) Reboot you 100LX/200LX
+
+        Press CTRL+ALT+ DEL and reboot your 100LX/200LX.
+        You should check the message from EMM200.EXE during 
+        rebooting. If you got some error messages, check your
+        installation procedure carefully.
+        Now you can use EMS, and you are recommended to confirm
+        with such utilities as MEM.EXE
+
+
+6. Options
+
+        EMM200.EXE has two modes that are device driver mode and 
+        command line mode.
+
+    <DEVICE DRIVER MODE>
+
+        DEVICE=EMM200.EXE <file> [-Fn] [-Hn] [-Q]
+
+        <file>  the name of EMS paging file. There is no default for 
+                this option, you must specify one.
+        -Fn     The number of physical pages. n=1,2,..,8 The default 
+                value for n is 4.
+        -Hn     The number of EMS handles that are opened simultaneously. 
+                n=2,3,..,255 The default value for n is 16. An increment 
+                of n requires 20 bytes of conventional memory.
+        -Q      Quiet mode. 
+
+        If you cannot fully understand these options, you should 
+        specify only the <file> option.
+
+    <COMMAND LINE MODE>
+
+        This mode can be used only when the EMM200.EXE is installed as 
+        a device driver.
+
+        EMM200 [-D|-E]
+
+        -D      Hide EMS device(EMMXXXX0) from succeeding programs. 
+                Programs can use EMS after this command, if they have
+                already used EMS before.
+        -E      Enable EMS that is hidden by -D option.
+
+        If you execute EMM200 without any options, it will show you 
+        a short instruction.
+
+
+7. Error messages
+
+        EMS-file not found
+        EMS-file must be on C:
+            Check the EMS paging file.
+            Check config.sys parameter
+
+        Illegal file size
+            EMS paging file is not correct. Remake the file.
+
+        EMS-file must start from 16KBytes boundary
+            EMS paging file is not correct. Remake the file.
+
+        EMS-file contains non-contiguous blocks
+            EMS paging file is not correct. Remake the file.
+
+        EMM already exists
+
+        Too old DOS version
+
+
+8. EMM200 & SysMgr
+
+        Since EMM200.EXE uses the same address as SysMgr's ROM pages, 
+        SysMgr applications(like 1-2-3) cannot use the EMS through 
+        EMM200 (requests from these programs will be rejected.) 
+        This version of EMM200 can safely coexist with SysMgr's task 
+        switching, since it will save/restore the page frame mapping 
+        table at the switching.
+
+
+9. Technical information 
+
+    EMS support level
+        The EMS 4.0 function calls (AH=40H-58H) are supported. 
+
+    How the EMS is disabled with command line mode.
+        When EMS is disabled with command line mode option, the name 
+        of EMS device will be changed from EMMXXXX0 to $MMXXXX0. 
+        Then program that want to use EMS will not find the driver.
+        The service interrupt (INT 67H) is always effective, whether 
+        EMS is enabled or disabled, then applications that have opened 
+        the EMS before disabling can use it continuously.
+
+    Startup checking of the EMS paging file
+        EMM200 checks the file consistency by comparing the results 
+        of the file access with direct access. But of course there 
+        is still a possibility that comparison result cannot detect 
+        an error, when the two access results matches by coincidence.
+        You should be careful with your EMS paging file.
+
+
+10. History
+
+        [EMM100]
+
+        ver0.40    This version was known as EMM040E.LZH and is available 
+                   on the Internet.
+
+        ver0.50    Add AH=57H function. Expand page frames up to 8 pages.
+
+        ver1.00    Handles the task switching of SysMgr.
+
+        ver1.00A   some bug fixes.
+
+        [EMM200]
+
+        ver2.00    support 100LX and 200LX.
+
+
+12. Distribution of this package
+
+        EMM200.EXE is a free software. You can freely redistribute 
+        this package under the following constraints. 
+
+        1. Do not change the contents of the archive.
+
+        2. Do not delete nor add any files of the archive.
+           You can modify the executable files only for your
+           personal use, but you are not allowed to distribute the
+           modified file. Who want to distribute any patch for
+           this archive should contact the author before distribution.
+
+        3. You cannot distribute this package for your profit.
+           Postal charge or fee for a diskette or access charge
+           for commercial BBS is allowed.
+           Who want to distribute this package in an included
+           diskette of a book or a magazine should contact the author.
+
+        4. Any violation of the copyright is also prohibited.
+
+
+13. Contact
+
+    English:
+        Naohiko Shimizu
+        email:nshimizu@et.u-tokai.ac.jp
+
+    Japanese:
+        Hiroyuki Sekiya
+        email:JBD00432@niftyserve.or.jp

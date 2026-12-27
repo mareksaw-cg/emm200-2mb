@@ -1,0 +1,22 @@
+EMM200 on the late 2 MB HP 200LX - distribution permission
+==========================================================
+
+Hiroyuki Sekiya, the original author of EMM200, granted Marek
+permission by email to publish the modified driver on GitHub.
+The request described a free release of the patched executable
+with the original documentation and patching instructions, with
+credit to Sekiya and Naohiko Shimizu.
+
+Relevant excerpt from Sekiya's reply (reproduced as received):
+
+"Thank you very much for developing the patch to resolve the compatibility issue with EMM200. If it can be of help to those who are still using the HP 200LX, please feel free to publish it on GitHub.
+Regarding the credits, your proposed format is completely fine with me."
+
+Best regards,
+Hiroyuki Sekiya
+
+The permission applies to this project. The original software
+and documentation retain their copyright and distribution
+conditions. This is not a general open-source relicensing of
+EMM200. The original distribution archive is preserved unchanged
+in original/EMM200.ZIP.

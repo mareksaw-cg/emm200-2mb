@@ -35,7 +35,7 @@ Q
 The BIOS RAM-bank size table must show `08 00 00 00` (one 2 MB bank). If it differs, do not use the patched driver. See [LX-Restore Station](https://lx-rest.com/200lx_debug.htm) for other motherboard configurations.
 
 1. Disable any existing EMS driver in `CONFIG.SYS` and reboot to DOS.
-2. Copy [EMM200P.EXE](EMM200P.EXE) and [MAKEEMS.EXE](MAKEEMS.EXE) to your installation directory, e.g. `A:\DEV`.
+2. Copy [EMM200P.EXE](EMM200P.EXE) (or [EMM200W.EXE](EMM200W.EXE) if you are using Windows 3.0) and [MAKEEMS.EXE](MAKEEMS.EXE) to your installation directory, e.g. `A:\DEV`.
 3. If you do not already have a valid paging file, run `MAKEEMS 8` to create `C:\EMM200.DAT` with 128 KB of EMS (eight 16 KB pages). Check its continuity using `CHKDSK C:\EMM200.DAT`. The paging file must be contiguous and aligned to a 16 KB boundary; MAKEEMS prepares it accordingly.
 4. Add this line to `CONFIG.SYS`, before any drivers that require EMS:
 
